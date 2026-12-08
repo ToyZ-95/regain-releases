@@ -4,8 +4,8 @@
 
 # Regain
 
-> Regain control of your life, attention, and time. A minimalist, text-only Android launcher that
-> turns your phone from a dopamine casino back into a tool.
+> A fast, customizable Android launcher you can make your own: a calm home screen, folders, themes,
+> and optional tools to take back your attention and time.
 
 <p align="center">
   <a href="https://toyz-95.github.io/regain-releases/"><b>⬇ Download the APK</b></a> ·
@@ -13,9 +13,9 @@
   <a href="https://github.com/ToyZ-95/regain-releases/releases">All versions</a>
 </p>
 
-Most launchers are built to maximise screen time: vivid icons, notification badges, endless
-widgets. Regain does the opposite. **Friction is a feature.** It strips away the visual noise so
-every unlock feels intentional.
+Regain starts calm and clean: a live clock, your favorite apps and folders, and a fast searchable
+drawer. You decide how much more to add, and optional tools such as hiding apps help you cut down on
+screen time.
 
 This repository hosts the **official, signed APK releases** and the download website for Regain.
 
@@ -54,17 +54,18 @@ This repository hosts the **official, signed APK releases** and the download web
 
 ## Features
 
-- **Calm home screen**: a large live clock, the date, and up to 6 favorite apps as plain text.
+- **Calm home screen**: a large live clock, the date, and your favorite apps and folders.
 - **A real launcher**: set Regain as your phone's default Home app.
 - **Alphabetical app drawer**: swipe up for every installed app, with live search. The keyboard opens automatically and you can pull down to close.
 - **Edit favorites**: choose your favorites; changes appear on the home screen instantly.
-- **Hide distracting apps**: hide them from the home screen, drawer and favorites, and manage them in Settings → Hidden Apps.
+- **Folders**: group apps into one home row; tap it to open a popup with its apps, and reorder everything in Arrange Home.
+- **Hide apps**: hide them from the home screen, drawer and favorites, and manage them in Settings → Hidden Apps.
 - **Quick menu**: long-press the home screen, or any app, for App Info, favorite and hide actions.
 - **Themes**: Light, Dark, AMOLED (true black), Dynamic Color (Android 12+) and Follow System.
 - **In-app updates**: check for a new version in Settings → About & updates. Regain downloads it, verifies it and hands it to Android to install.
 - **Subtle haptics** on key interactions.
 
-Coming next: a mindful pause before opening distracting apps, usage insights and focus modes.
+Coming next: swipe gestures, smarter search, optional icons and widgets, plus tools like a mindful pause and focus modes.
 
 ---
 
