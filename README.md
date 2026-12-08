@@ -28,7 +28,7 @@ This repository hosts the **official, signed APK releases** and the download web
 <td><img src="assets/home-screen.jpg" width="200" alt="Home screen with a large clock, the date and favorite apps and folders as plain text"/></td>
 <td><img src="assets/quick-menu.jpg" width="200" alt="Long-press quick menu with Edit Favorites, New Folder, Arrange Home and Regain Settings"/></td>
 <td><img src="assets/folder-popup.jpg" width="200" alt="Folder popup listing its apps"/></td>
-<td><img src="assets/app-drawer-2.jpg" width="200" alt="App drawer search filtering apps as you type"/></td>
+<td><img src="assets/live-search.jpg" width="200" alt="Live search filtering apps as you type"/></td>
 </tr>
 <tr>
 <td align="center">Home screen</td>
