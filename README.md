@@ -28,20 +28,22 @@ This repository hosts the **official, signed APK releases** and the download web
 <td><img src="assets/home-screen.jpg" width="200" alt="Home screen with a large clock, the date and favorite apps and folders as plain text"/></td>
 <td><img src="assets/quick-menu.jpg" width="200" alt="Long-press quick menu with Edit Favorites, New Folder, Arrange Home and Regain Settings"/></td>
 <td><img src="assets/folder-popup.jpg" width="200" alt="Folder popup listing its apps"/></td>
-<td><img src="assets/live-search.jpg" width="200" alt="Live search filtering apps as you type"/></td>
+<td><img src="assets/new-folder.jpg" width="200" alt="Create a new folder by naming it and ticking apps"/></td>
 </tr>
 <tr>
 <td align="center">Home screen</td>
 <td align="center">Quick menu</td>
 <td align="center">Folder popup</td>
-<td align="center">Live search</td>
+<td align="center">New folder</td>
 </tr>
 <tr>
-<td><img src="assets/edit-favorites-1.jpg" width="200" alt="Edit favorites list with checkboxes"/></td>
+<td><img src="assets/live-search.jpg" width="200" alt="Live search filtering apps as you type"/></td>
+<td><img src="assets/edit-favorites.jpg" width="200" alt="Edit favorites list with checkboxes and a home-slot counter"/></td>
 <td><img src="assets/settings-appearance.jpg" width="200" alt="Settings: theme mode, overlay opacity and home screen transition"/></td>
 <td><img src="assets/settings-home.jpg" width="200" alt="Settings: favorite apps, folders, arrange home and hidden apps"/></td>
 </tr>
 <tr>
+<td align="center">Live search</td>
 <td align="center">Edit favorites</td>
 <td align="center">Appearance</td>
 <td align="center">Home settings</td>
