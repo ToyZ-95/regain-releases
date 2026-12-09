@@ -8,154 +8,317 @@
   <meta property="og:title" content="Regain Launcher">
   <meta property="og:description" content="A fast, customizable Android launcher. Calm by default.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0b1118">
+  <meta name="theme-color" content="#070d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f9fd" media="(prefers-color-scheme: light)">
   <style>
+    /* ───────── Design tokens (dark default, light follows the system) ───────── */
     :root {
-      --bg: #0b1118;
-      --surface: #121c27;
-      --surface-2: #192634;
-      --border: #24364a;
-      --text: #e7efeb;
-      --muted: #97a8a3;
-      --accent: #8fe3b5;
-      --accent-ink: #0b1f15;
-      --radius: 14px;
-      --maxw: 960px;
+      --bg: #070d16;
+      --bg-soft: #0b1522;
+      --surface: #0f1b2b;
+      --surface-2: #152538;
+      --border: #1f3349;
+      --text: #eaf3fb;
+      --muted: #8fa6bd;
+      --accent: #38bdf8;        /* sky blue */
+      --accent-strong: #0ea5e9;
+      --accent-soft: #7dd3fc;
+      --accent-ink: #03233a;
+      --glow: rgba(56, 189, 248, .22);
+      --nav-bg: rgba(7, 13, 22, .72);
+      --radius: 18px;
+      --maxw: 1080px;
       color-scheme: dark;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f9fd;
+        --bg-soft: #e9f3fb;
+        --surface: #ffffff;
+        --surface-2: #eaf3fa;
+        --border: #d3e3f0;
+        --text: #0b1b2b;
+        --muted: #4f677d;
+        --accent: #0284c7;      /* deeper sky blue for contrast on light */
+        --accent-strong: #0369a1;
+        --accent-soft: #0ea5e9;
+        --accent-ink: #ffffff;
+        --glow: rgba(14, 165, 233, .22);
+        --nav-bg: rgba(244, 249, 253, .78);
+        color-scheme: light;
+      }
+    }
+
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     a { color: var(--accent); }
     a:focus-visible, button:focus-visible, select:focus-visible {
-      outline: 3px solid var(--accent); outline-offset: 3px;
+      outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px;
     }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
-    section { padding: 48px 0; border-top: 1px solid var(--border); }
-    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
-    h2 { font-size: 1.5rem; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    section { padding: 80px 0; }
+    h1, h2, h3 { line-height: 1.12; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+    h3 { font-size: 1.1rem; }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); }
-    code, pre {
-      font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; margin-bottom: 10px; }
+    .section-head { max-width: 56ch; margin-bottom: 36px; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    code, pre { font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-    /* Hero */
-    .hero { padding: 64px 0 40px; }
-    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
-    .hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 8px 0 12px; }
-    .hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 40ch; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+    /* ───────── Buttons ───────── */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 12px 22px; border-radius: 999px;
-      font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
-      border: 1px solid transparent;
+      min-height: 48px; padding: 12px 24px; border-radius: 999px;
+      font-weight: 650; font-size: 1rem; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent; font-family: inherit;
     }
-    .btn-primary { background: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+      color: var(--accent-ink); box-shadow: 0 8px 28px var(--glow);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
     .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .meta { margin-top: 12px; font-size: .95rem; color: var(--muted); min-height: 1.6em; }
-    /* Statement block (replaces the banner image): real text, scales with the viewport */
-    .statement {
-      margin-top: 40px; padding: clamp(28px, 6vw, 64px);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { min-height: 40px; padding: 8px 18px; font-size: .92rem; }
+
+    /* ───────── Top nav ───────── */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--nav-bg); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; }
+    .nav-links a:not(.btn):hover { color: var(--text); }
+    @media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* ───────── Hero ───────── */
+    .hero { position: relative; padding: 72px 0 56px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px; max-width: 120vw;
+      background: radial-gradient(closest-side, var(--glow), transparent 70%); pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(2.8rem, 8vw, 4.6rem); margin: 0 0 16px; letter-spacing: -0.04em; }
+    .hero h1 span { color: var(--accent); }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 42ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+    .meta { margin-top: 14px; font-size: .95rem; color: var(--muted); min-height: 1.6em; }
+    .phone-wrap { position: relative; display: flex; justify-content: center; }
+    .phone {
+      width: min(300px, 70vw); aspect-ratio: 537 / 1200; border-radius: 40px; padding: 8px;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      box-shadow: 0 40px 80px -20px var(--glow), 0 0 0 1px rgba(56,189,248,.08);
+    }
+    .phone img { width: 100%; height: 100%; display: block; border-radius: 32px; object-fit: cover; background: #000; }
+    @media (max-width: 820px) {
+      .hero { padding-top: 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .phone-wrap { order: 2; }
+    }
+
+    /* ───────── Statement band ───────── */
+    .band { padding: 72px 0; background: var(--bg-soft); border-block: 1px solid var(--border); }
     .statement-line {
-      margin: 0; font-size: clamp(2rem, 7.5vw, 4.5rem); font-weight: 600;
-      letter-spacing: -0.035em; line-height: 1.05; overflow-wrap: anywhere;
+      margin: 0; font-size: clamp(2.2rem, 8vw, 5rem); font-weight: 650;
+      letter-spacing: -0.04em; line-height: 1.03; overflow-wrap: anywhere;
     }
     .statement-line.accent { color: var(--accent); }
     .rotating { display: inline-block; }
-    .statement-sign {
-      margin: clamp(20px, 4vw, 36px) 0 0; display: flex; align-items: center; gap: 12px;
-      color: var(--muted); font-size: clamp(.95rem, 2.2vw, 1.2rem);
+    .statement-sign { margin: 28px 0 0; display: flex; align-items: center; gap: 12px; color: var(--muted); }
+    .statement-sign strong { color: var(--text); }
+    .statement-sign .bar { width: 36px; height: 3px; border-radius: 2px; background: var(--accent); flex: none; }
+
+    /* ───────── Cards / features ───────── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+    .feature .icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+      background: var(--glow); color: var(--accent); font-size: 1.3rem;
     }
-    .statement-sign strong { color: var(--text); font-weight: 600; }
-    .statement-sign .bar { width: 32px; height: 3px; border-radius: 2px; background: var(--accent); flex: none; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    .feature p { color: var(--muted); margin: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .feature { transition: transform .2s ease, border-color .2s ease; }
+      .feature:hover { transform: translateY(-3px); border-color: var(--accent); }
     }
 
-    /* Versions */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .versions-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-    .field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 min(240px, 100%); min-width: 0; }
+    /* ───────── Screenshots ───────── */
+    .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px; margin: 0 -20px; }
+    .shots figure { margin: 0; flex: 0 0 230px; scroll-snap-align: start; }
+    .shots .frame { padding: 6px; border-radius: 30px; background: var(--surface); border: 1px solid var(--border); }
+    .shots img { width: 100%; height: auto; aspect-ratio: 537 / 1200; border-radius: 24px; display: block; background: #000; }
+    .shots figcaption { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 10px; }
+
+    /* ───────── Versions ───────── */
+    .versions-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 min(260px, 100%); min-width: 0; }
     label { font-size: .9rem; color: var(--muted); }
     select {
-      appearance: none; -webkit-appearance: none;
-      width: 100%; min-height: 48px; padding: 10px 40px 10px 14px;
-      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2397a8a3' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
-      color: var(--text); border: 1px solid var(--border); border-radius: 10px; font-size: 1rem;
+      appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px; padding: 10px 40px 10px 14px;
+      background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+      color: var(--text); border: 1px solid var(--border); border-radius: 12px; font-size: 1rem; font-family: inherit;
     }
-    .notes { margin-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+    .notes { margin-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
     .notes:empty { display: none; }
     .notice { margin-top: 12px; font-size: .95rem; color: var(--muted); }
 
-    /* Screenshots */
-    .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-    .shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
-    .shots img { width: 200px; height: auto; aspect-ratio: 1440 / 3216; border-radius: 18px; border: 1px solid var(--border); display: block; background: #000; }
-    .shots figcaption { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+    /* ───────── Install steps ───────── */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+    ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+    ol.steps li { counter-increment: step; position: relative; padding: 0 0 18px 48px; }
+    ol.steps li:last-child { padding-bottom: 0; }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+      background: var(--glow); color: var(--accent); border: 1px solid var(--accent);
+    }
+    ol.steps li:not(:last-child)::after {
+      content: ""; position: absolute; left: 15.5px; top: 36px; bottom: 4px; width: 1px; background: var(--border);
+    }
 
-    /* Steps */
-    ol.steps { padding-left: 1.3em; margin: 0; }
-    ol.steps li { margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+    /* ───────── Verify ───────── */
+    .fp { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .fp code { flex: 1 1 min(300px, 100%); padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+    pre { background: var(--surface-2); border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; overflow-x: auto; margin: 8px 0 14px; }
 
-    /* Verify */
-    .fp { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .fp code { flex: 1 1 min(260px, 100%); padding: 10px 12px; }
-    pre { background: var(--surface-2); padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 8px 0 12px; }
-
-    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+    footer { padding: 36px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+    footer p { margin: 0; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .btn { transition: filter .15s ease, border-color .15s ease; }
+      .btn { transition: filter .15s ease, border-color .15s ease, color .15s ease; }
       .rotating { transition: opacity .35s ease, transform .35s ease; }
       .rotating.out { opacity: 0; transform: translateY(.2em); }
     }
+    @media (max-width: 600px) { section { padding: 56px 0; } }
   </style>
 </head>
 <body>
-  <main>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Regain</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#verify">Verify</a>
+        <a class="btn btn-primary btn-sm" href="download/regain.apk" download="regain.apk">↓ Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
     <!-- HERO: the main download button needs no JavaScript.
-         download/regain.apk is the newest release's APK, added to the site on every deploy (pages.yml). -->
+         download/regain.apk is the newest release's APK, added on every deploy (pages.yml). -->
     <header class="hero">
-      <div class="wrap">
-        <div class="eyebrow">Android launcher</div>
-        <h1>Regain</h1>
-        <p class="lead">A fast, customizable launcher you can make your own: a calm home screen, folders, themes and optional tools to take back your attention and time.</p>
-        <div class="cta">
-          <!-- Same-origin file (deployed by .github/workflows/pages.yml): no GitHub-app interception,
-               and `download` makes the browser save it without leaving the page. -->
-          <a class="btn btn-primary" id="download-latest" href="download/regain.apk" download="regain.apk">
-            ↓ Download APK
-          </a>
-          <a class="btn btn-ghost" href="#install">How to install</a>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Android launcher</div>
+          <h1>Take back your <span>attention</span>.</h1>
+          <p class="lead">A fast, customizable launcher you can make your own: a calm home screen, folders, themes and optional tools to take back your attention and time.</p>
+          <div class="cta">
+            <!-- Same-origin file: no GitHub-app interception, and `download` saves it without leaving the page. -->
+            <a class="btn btn-primary" id="download-latest" href="download/regain.apk" download="regain.apk">↓ Download APK</a>
+            <a class="btn btn-ghost" href="#install">How to install</a>
+          </div>
+          <p class="meta" id="latest-meta">Free · Android 9 or newer</p>
         </div>
-        <p class="meta" id="latest-meta">Free · Android 9 or newer</p>
-        <div class="statement">
-          <p class="statement-line">Fewer distractions.</p>
-          <p class="statement-line accent">More <span class="rotating" id="rotating-word" aria-hidden="true">life</span><span class="sr-only">life</span>.</p>
-          <p class="statement-sign"><span class="bar"></span><span><strong>Regain</strong> · Android launcher</span></p>
+        <div class="phone-wrap">
+          <div class="phone">
+            <img src="assets/home-screen.jpg" width="537" height="1200" alt="Regain home screen with a large clock, the date and favorite apps and folders as plain text">
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- VERSIONS: filled from GitHub's public releases API. Hidden notice explains fallback. -->
-    <section id="versions">
+    <div class="band">
       <div class="wrap">
-        <h2>Versions</h2>
+        <p class="statement-line">Fewer distractions.</p>
+        <p class="statement-line accent">More <span class="rotating" id="rotating-word" aria-hidden="true">life</span><span class="sr-only">life</span>.</p>
+        <p class="statement-sign"><span class="bar"></span><span><strong>Regain</strong> · Android launcher</span></p>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Features</div>
+          <h2>Calm by default. Yours to shape.</h2>
+          <p>Start with a clean home screen, then add only what you want.</p>
+        </div>
+        <div class="features">
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">◐</div>
+            <h3>A calm home screen</h3>
+            <p>A live clock, the date and your favorite apps as plain text. Nothing competing for your eyes.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">▣</div>
+            <h3>Folders &amp; favorites</h3>
+            <p>Group apps into folders, pick your favorites, and arrange the home screen the way you think.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">⌕</div>
+            <h3>Live search</h3>
+            <p>Type and the app drawer filters instantly. Find anything in a couple of taps.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">◑</div>
+            <h3>Themes &amp; modes</h3>
+            <p>Light, dark and color themes, plus overlay opacity and home screen transitions to match your taste.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">⊘</div>
+            <h3>Hide distracting apps</h3>
+            <p>Optional tools to hide apps and cut down on screen time, only if you want them.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">✓</div>
+            <h3>Private &amp; free</h3>
+            <p>No ads, no analytics, no trackers. Every official build is signed with one certificate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Screenshots</div>
+          <h2>See it in action</h2>
+        </div>
+        <div class="shots">
+          <figure><div class="frame"><img src="assets/home-screen.jpg" width="537" height="1200" loading="lazy" alt="Home screen with a large clock, the date and favorite apps and folders as plain text"></div><figcaption>Home screen</figcaption></figure>
+          <figure><div class="frame"><img src="assets/quick-menu.jpg" width="537" height="1200" loading="lazy" alt="Long-press quick menu with Edit Favorites, New Folder, Arrange Home and Regain Settings"></div><figcaption>Quick menu</figcaption></figure>
+          <figure><div class="frame"><img src="assets/folder-popup.jpg" width="537" height="1200" loading="lazy" alt="Folder popup listing its apps"></div><figcaption>Folder popup</figcaption></figure>
+          <figure><div class="frame"><img src="assets/new-folder.jpg" width="537" height="1200" loading="lazy" alt="Create a new folder by naming it and ticking apps"></div><figcaption>New folder</figcaption></figure>
+          <figure><div class="frame"><img src="assets/live-search.jpg" width="537" height="1200" loading="lazy" alt="Live search filtering apps as you type"></div><figcaption>Live search</figcaption></figure>
+          <figure><div class="frame"><img src="assets/edit-favorites.jpg" width="537" height="1200" loading="lazy" alt="Edit favorites list with checkboxes and a home-slot counter"></div><figcaption>Edit favorites</figcaption></figure>
+          <figure><div class="frame"><img src="assets/settings-appearance.jpg" width="537" height="1200" loading="lazy" alt="Settings: theme mode, overlay opacity and home screen transition"></div><figcaption>Appearance</figcaption></figure>
+          <figure><div class="frame"><img src="assets/settings-home.jpg" width="537" height="1200" loading="lazy" alt="Settings: favorite apps, folders, arrange home and hidden apps"></div><figcaption>Home settings</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSIONS: filled from GitHub's public releases API. Notice explains the fallback. -->
+    <section id="versions" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Releases</div>
+          <h2>Versions</h2>
+        </div>
         <div class="card">
           <div class="versions-row" id="versions-ui" hidden>
             <div class="field">
@@ -172,25 +335,12 @@
       </div>
     </section>
 
-    <section id="screenshots">
+    <section id="install" style="padding-top:0">
       <div class="wrap">
-        <h2>Screenshots</h2>
-        <div class="shots">
-          <figure><img src="assets/home-screen.jpg" width="537" height="1200" loading="lazy" alt="Home screen with a large clock, the date and favorite apps and folders as plain text"><figcaption>Home screen</figcaption></figure>
-          <figure><img src="assets/quick-menu.jpg" width="537" height="1200" loading="lazy" alt="Long-press quick menu with Edit Favorites, New Folder, Arrange Home and Regain Settings"><figcaption>Quick menu</figcaption></figure>
-          <figure><img src="assets/folder-popup.jpg" width="537" height="1200" loading="lazy" alt="Folder popup listing its apps"><figcaption>Folder popup</figcaption></figure>
-          <figure><img src="assets/new-folder.jpg" width="537" height="1200" loading="lazy" alt="Create a new folder by naming it and ticking apps"><figcaption>New folder</figcaption></figure>
-          <figure><img src="assets/live-search.jpg" width="537" height="1200" loading="lazy" alt="Live search filtering apps as you type"><figcaption>Live search</figcaption></figure>
-          <figure><img src="assets/edit-favorites.jpg" width="537" height="1200" loading="lazy" alt="Edit favorites list with checkboxes and a home-slot counter"><figcaption>Edit favorites</figcaption></figure>
-          <figure><img src="assets/settings-appearance.jpg" width="537" height="1200" loading="lazy" alt="Settings: theme mode, overlay opacity and home screen transition"><figcaption>Appearance</figcaption></figure>
-          <figure><img src="assets/settings-home.jpg" width="537" height="1200" loading="lazy" alt="Settings: favorite apps, folders, arrange home and hidden apps"><figcaption>Home settings</figcaption></figure>
+        <div class="section-head">
+          <div class="eyebrow">Get started</div>
+          <h2>How to install</h2>
         </div>
-      </div>
-    </section>
-
-    <section id="install">
-      <div class="wrap">
-        <h2>How to install</h2>
         <div class="grid-2">
           <div class="card">
             <h3>Install</h3>
@@ -213,19 +363,24 @@
       </div>
     </section>
 
-    <section id="verify">
+    <section id="verify" style="padding-top:0">
       <div class="wrap">
-        <h2>Verify your download</h2>
-        <p class="muted">Every official build is signed with the same certificate. Its SHA-256 fingerprint is:</p>
-        <div class="fp">
-          <code id="cert-fp">45:EA:B2:7C:FB:DD:06:B9:F1:5C:FE:87:E4:58:EA:F5:72:9D:28:8F:2A:01:7C:65:72:FD:21:B6:6E:BE:04:19</code>
-          <button class="btn btn-ghost" id="copy-fp" type="button">Copy</button>
+        <div class="section-head">
+          <div class="eyebrow">Security</div>
+          <h2>Verify your download</h2>
+          <p>Every official build is signed with the same certificate. Its SHA-256 fingerprint is:</p>
         </div>
-        <p class="muted" style="margin-top:16px">Check the certificate (Android SDK build-tools):</p>
-        <pre>apksigner verify --print-certs regain.apk</pre>
-        <p class="muted">Check the file wasn't corrupted (download the matching <code>.sha256</code> file from the same release into the same folder):</p>
-        <pre>shasum -a 256 -c regain.apk.sha256</pre>
-        <p class="muted">Android also enforces this on its own: an APK signed with any other certificate can't install over Regain.</p>
+        <div class="card">
+          <div class="fp">
+            <code id="cert-fp">45:EA:B2:7C:FB:DD:06:B9:F1:5C:FE:87:E4:58:EA:F5:72:9D:28:8F:2A:01:7C:65:72:FD:21:B6:6E:BE:04:19</code>
+            <button class="btn btn-ghost" id="copy-fp" type="button">Copy</button>
+          </div>
+          <p class="muted" style="margin-top:20px">Check the certificate (Android SDK build-tools):</p>
+          <pre>apksigner verify --print-certs regain.apk</pre>
+          <p class="muted">Check the file wasn't corrupted (download the matching <code>.sha256</code> file from the same release into the same folder):</p>
+          <pre>shasum -a 256 -c regain.apk.sha256</pre>
+          <p class="muted" style="margin:0">Android also enforces this on its own: an APK signed with any other certificate can't install over Regain.</p>
+        </div>
       </div>
     </section>
   </main>
